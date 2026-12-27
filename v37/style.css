@@ -126,3 +126,174 @@ body{overflow:auto!important}main.game{display:block!important;width:100%;height
 #room #play .tile[data-id="10"]:enabled,#room #play .tile[data-id="11"]:enabled{border-color:#89fff0;box-shadow:0 0 10px #5cf7d9}
 #play .tile{position:relative}
 @media(min-width:761px){#room .dialogue{top:22%;font-size:13px}#room #speech{font-size:14px}}
+
+
+/* V3.8 visual polish: calmer table, clearer play zones */
+#room{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #9a6546;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 55%,#8d5038 0%,#563027 48%,#24151a 100%);
+  box-shadow:0 22px 70px #13090c88,inset 0 0 0 5px #2c1716;
+}
+#art{
+  height:43%;
+  background-size:auto 280%;
+  background-position:center 46%;
+  opacity:.96;
+  filter:saturate(.88) contrast(1.03);
+}
+#room:after{
+  content:"";
+  position:absolute;inset:38% 0 0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,#26141835 23%,#170e13a8 100%);
+}
+#room #meters,#room #round37,#room #flame,#room #opp,
+#room .dialogue,#room #strip,#room #play,#room .table-stage{z-index:2}
+#room #meters section{
+  border:1px solid #c69a69;
+  border-radius:13px;
+  background:linear-gradient(145deg,#3c2522ed,#211519ed);
+  box-shadow:0 7px 20px #12090a55,inset 0 1px #f7d6a033;
+}
+#room #meters .track{height:9px;border:1px solid #80533f;background:#241719}
+#room #meters .track i{border-radius:9px;background:linear-gradient(90deg,#e8b45d,#d64b34)}
+#room #round37{
+  color:#ffe4b4;background:#3a211e;border:1px solid #c79b69;
+  border-radius:20px;box-shadow:0 4px 14px #160b0b66;
+}
+#room .dialogue{
+  background:linear-gradient(145deg,#f7e8cbf2,#e7c99feF);
+  color:#4a251e;border:1px solid #f6d7a2;border-radius:16px;
+  box-shadow:0 8px 22px #1b0d0d66,inset 0 0 0 3px #8e553a22;
+}
+#room #speech{color:#4b271f;font-weight:600;text-shadow:none}
+#room #strip{
+  background:#2d1b1beF;color:#f8d8a7;border:1px solid #a8754d;
+  border-radius:18px;box-shadow:0 4px 14px #170b0b66;
+}
+#room .table-stage{
+  position:absolute;left:3%;right:3%;top:45%;height:47%;
+  border-radius:50% 50% 18px 18px / 20% 20% 18px 18px;
+  background:radial-gradient(ellipse at 50% 15%,#d29a5b 0%,#965a39 54%,#4c2924 100%);
+  border:1px solid #d1a06c;
+  box-shadow:0 12px 35px #160a0b88,inset 0 3px 12px #f5c98b55;
+}
+#room .table-stage:before{
+  content:"";position:absolute;inset:5% 3% 3%;border:1px solid #f1c88c66;
+  border-radius:50% 50% 16px 16px / 20% 20% 16px 16px;pointer-events:none;
+}
+#room #bowls{
+  top:2%;left:5%;right:5%;height:34%;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,34px);
+  align-items:center;justify-items:center;
+}
+#room #bowls .bowl{
+  width:min(100%,180px);height:100%;min-height:94px;
+  border:1px solid #f3d7aa;border-radius:20px 20px 30px 30px;
+  background:linear-gradient(155deg,#fff2d8,#d9b78b 62%,#8d543d);
+  box-shadow:0 10px 15px #2b15134f,inset 0 2px #fff9e8;
+  color:#532c23;overflow:visible;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#room #bowls .bowl:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 15px 22px #24100f77,0 0 0 2px #f8d89d}
+#room #bowls .bowl .bowl-art{width:84%;height:76%;filter:drop-shadow(0 5px 4px #43221d55)}
+#room #bowls .bowl .bowl-index{
+  position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);
+  background:#3b211e;color:#ffe5b7!important;border:1px solid #c99a66;
+  border-radius:20px;padding:3px 12px;white-space:nowrap;
+}
+#room #bowls .bowl .owner{color:#fff0ce;text-shadow:0 1px 4px #391813}
+#room #bowls .bowl .meal{max-width:11vh;filter:drop-shadow(0 5px 5px #32191466)}
+#room .table-stage img.player-hands{opacity:.20;width:42%;bottom:-18%;filter:drop-shadow(0 4px 5px #28120f)}
+#room #flame{
+  top:61%;left:50%;transform:translateX(-50%);
+  width:min(84%,530px);padding:7px 12px;
+  border:1px solid #c79b68;border-radius:16px;
+  background:linear-gradient(145deg,#3b2520f2,#201519f2);
+  box-shadow:0 7px 20px #160a0b66;
+}
+#room #flame button{border-radius:12px;box-shadow:inset 0 1px #ffffff33}
+#room #play{
+  top:74%;left:2%;right:2%;bottom:1%;padding:8px 10px 5px;
+  border:1px solid #d0a16d;border-radius:18px;
+  background:linear-gradient(145deg,#f3dfbd 0%,#d9b58b 100%);
+  box-shadow:0 9px 24px #170b0b66,inset 0 0 0 3px #fff2d45c;
+  color:#542c23;
+}
+#room #play .line{color:#65372a;font-weight:700}
+#room #play .tile{
+  border:1px solid #b57b51;border-radius:13px;
+  background:linear-gradient(155deg,#fff3d9,#e6c79b);
+  color:#542c23;box-shadow:0 5px 10px #5a321d24,inset 0 1px #fff;
+}
+#room #play .tile.other{background:linear-gradient(155deg,#eff0d8,#c7d0ad);border-color:#85916b}
+#room #play .tile b{color:#552b21}
+#room #play .tile small{color:#79513a}
+#room #play .tile span{color:#94613e}
+#room #play .tile.match{border:2px solid #b76b31;box-shadow:0 0 0 2px #f8d18a,0 5px 14px #6c361e44}
+#room #play .tile.active{border:2px solid #a93625;box-shadow:0 0 0 2px #f5d5a0,0 0 15px #b9492c66}
+#room #play .go{background:linear-gradient(#c94c32,#8d241e);border:1px solid #f2c17f;border-radius:24px;box-shadow:0 5px 0 #692018;color:#fff1d5}
+#room #punch{border-radius:20px;border:2px solid #f1c16e}
+#opts{padding:0 8px;color:#d6b38c}
+#opts button{border-radius:18px;background:#34201e;border:1px solid #956545}
+#opts strong{color:#e8c69a}
+@media(max-width:760px){
+  #room{height:clamp(720px,calc(100svh - 48px),900px);border-radius:15px}
+  #art{height:35%;background-size:auto 250%;background-position:center 47%}
+  #room .table-stage{left:2%;right:2%;top:44%;height:48%;border-radius:36px 36px 16px 16px}
+  #room #bowls{top:4%;left:2%;right:2%;height:31%;gap:5px}
+  #room #bowls .bowl{min-height:82px;border-radius:14px 14px 22px 22px}
+  #room #bowls .bowl .bowl-index{font-size:10px!important;padding:2px 8px;bottom:-12px}
+  #room .table-stage img.player-hands{opacity:.12;width:58%;bottom:-12%}
+  #room #flame{top:59%;width:94%;padding:5px 7px}
+  #room #play{top:73%;left:2%;right:2%;padding:6px 5px 4px;border-radius:14px}
+  #room #play .tile{width:24%;height:clamp(94px,13vh,112px);min-height:0;padding:5px 3px;border-radius:10px}
+  #room #play .tile b{font-size:12px}
+  #room #play .tile small{font-size:10px}
+  #room .dialogue{top:35%;left:3%;right:3%;width:auto}
+  #room #strip{top:40%;max-width:94%;white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){
+  #room #bowls .bowl{animation:bowl-arrive .42s both}
+  #room #bowls .bowl:nth-child(2){animation-delay:.06s}
+  #room #bowls .bowl:nth-child(3){animation-delay:.12s}
+  @keyframes bowl-arrive{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+}
+
+/* Opening title card */
+#welcome{
+  position:absolute;inset:0;z-index:80;display:grid;place-items:center;
+  padding:clamp(18px,4vw,52px);
+  background:linear-gradient(180deg,#180e11b8,#1c1015d9 65%,#140b10ee);
+  backdrop-filter:blur(5px);
+  opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s;
+}
+#welcome:not(.visible){opacity:0;visibility:hidden;pointer-events:none}
+#welcome .welcome-card{
+  width:min(680px,94%);padding:clamp(24px,4vw,48px);
+  text-align:center;color:#542c23;
+  border:1px solid #e7bd81;border-radius:24px;
+  background:linear-gradient(145deg,#fff0d6,#dfbd91);
+  box-shadow:0 24px 70px #080507aa,inset 0 0 0 5px #fff7e4aa;
+}
+#welcome .welcome-kicker{font-size:12px;letter-spacing:.28em;color:#9a5a36;font-weight:800}
+#welcome h2{font-family:Georgia,serif;font-size:clamp(32px,6vw,56px);line-height:1.12;margin:12px 0 8px;color:#772c23}
+#welcome .welcome-sub{font-size:clamp(13px,2vw,17px);letter-spacing:.14em;color:#81553b}
+#welcome .welcome-rule{width:74px;height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#b87945,transparent)}
+#welcome .welcome-copy{max-width:440px;margin:0 auto 24px;line-height:1.8;color:#68422e}
+#welcome-start{
+  min-width:220px;padding:13px 34px;border:1px solid #f3d29b;border-radius:30px;
+  color:#fff0d0;font-size:17px;font-weight:800;letter-spacing:.12em;
+  background:linear-gradient(#cb5035,#84231d);box-shadow:0 6px 0 #62201b,0 12px 24px #702b2444;
+}
+#welcome-start:active{transform:translateY(3px);box-shadow:0 3px 0 #62201b}
+#welcome .welcome-foot{margin-top:20px;font-size:11px;color:#986f50;letter-spacing:.08em}
+@media(max-width:760px){
+  #welcome{padding:14px}
+  #welcome .welcome-card{width:100%;padding:26px 18px;border-radius:18px}
+  #welcome h2{font-size:34px}
+  #welcome .welcome-copy{font-size:13px}
+}
