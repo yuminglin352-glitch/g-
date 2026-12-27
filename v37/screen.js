@@ -90,7 +90,7 @@ function render(){
  }
  if(g.pack)reward()
 }
-document.addEventListener('keydown',e=>{if(modal.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'){target=-1;render()}if(['1','2','3'].includes(e.key))$('bowls').children[+e.key-1].click()});
+document.addEventListener('keydown',e=>{if(modal.open||$('welcome')?.classList.contains('visible')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'){target=-1;render()}if(['1','2','3'].includes(e.key))$('bowls').children[+e.key-1].click()});
 render()
 const stories=[['巷口的第一次','知夏说，她最喜欢这条街的火锅香，小时候总跟着家人来。'],['老客的暗号','她把菜单推过来：下回来就说老样子，老板晓得我们喜欢啥。'],['下次我请客','打完一局，她笑着收好筷子：输赢都好说，下次换我请嘛。']];
 function unlock36(){
@@ -142,3 +142,15 @@ document.addEventListener('pointercancel',release);
 document.addEventListener('click',e=>{if(performance.now()<suppress&&e.target.closest('#room')){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('pointerdown',idle)
 document.addEventListener('keydown',idle)
+
+/* V3.8 welcome screen */
+(function(){
+ const welcome=$('welcome'),enter=$('welcome-start');
+ if(!welcome||!enter)return;
+ enter.addEventListener('click',()=>{
+   welcome.classList.remove('visible');
+   welcome.setAttribute('aria-hidden','true');
+   if(typeof startAudio==='function')startAudio();
+   idle();
+ });
+})();
