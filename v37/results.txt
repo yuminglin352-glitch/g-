@@ -1,0 +1,41 @@
+均衡 {
+  wins: 5267,
+  burst: 3167,
+  rounds: 14.3424,
+  flip: 1815,
+  lead: 5087,
+  combo: 3.7496,
+  dual: 2.7718,
+  hit: 1.9921
+}
+冒险 {
+  wins: 5155,
+  burst: 3083,
+  rounds: 13.702,
+  flip: 1793,
+  lead: 5158,
+  combo: 3.5568,
+  dual: 2.6353,
+  hit: 1.8757
+}
+随机 {
+  wins: 4343,
+  burst: 3209,
+  rounds: 13.8133,
+  flip: 2038,
+  lead: 4763,
+  combo: 4.0798,
+  dual: 3.0114,
+  hit: 2.4621
+}
+联动优先 {
+  wins: 5878,
+  burst: 3478,
+  rounds: 14.1217,
+  flip: 1714,
+  lead: 5790,
+  combo: 5.6681,
+  dual: 4.7337,
+  hit: 3.7862
+}
+规则断言通过
