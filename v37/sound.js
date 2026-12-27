@@ -35,7 +35,7 @@ function toggle37(k,on){
 }
 function idle(){
  clearTimeout(waiting);
- if(!started||document.hidden||modal.open||g.pack||g.t.done||g.t.waited)return;
+ if(!started||document.hidden||modal.open||document.getElementById('welcome')?.classList.contains('visible')||g.pack||g.t.done||g.t.waited)return;
  waiting=setTimeout(()=>{
  if(document.hidden||modal.open||g.t.done||g.t.waited||g.pack)return;
  lastWait=Date.now();g.t.waited=true;$('speech').textContent='纠结这么久，要不要我喂你？';speak('wait')
