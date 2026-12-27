@@ -5,6 +5,17 @@
 <div id="strip"></div>
 <div id="play" aria-live="polite"></div>
 <div id="punch" hidden></div>
+<div id="welcome" class="visible" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="welcome-card">
+    <div class="welcome-kicker">RONGCHENG · NIGHT HOTPOT</div>
+    <h2 id="welcome-title">川妹子，火锅开起！</h2>
+    <div class="welcome-sub">一锅红汤 · 三碗盲选 · 好戏连台</div>
+    <div class="welcome-rule"></div>
+    <p class="welcome-copy">灯笼亮起，红油翻滚。姜知夏已经坐在对面。<br>这回先别急着认输——选一碗，看看谁更能吃辣。</p>
+    <button id="welcome-start" type="button">开锅入席</button>
+    <div class="welcome-foot">建议开启声音 · 点击后开始第一轮</div>
+  </div>
+</div>
 </section>
 <nav id="opts"><strong>川妹子 · 好戏连台 3.7</strong><button onclick="rules()">玩法与图鉴</button><button onclick="history36()">战绩</button><button id="sound">声音设置</button><button onclick="reset36()">重开</button></nav>
 <dialog id="modal"></dialog>
